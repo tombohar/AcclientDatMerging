@@ -18,16 +18,15 @@ jobs:
       - name: Build the test installer and test it
         shell: cmd
         run: |
-          installer\build.cmd %CD%\tests\servers.test.txt %CD%\installer\setup-test.exe test
-          python tests\test_installer.py
-      - name: Static builder matches the documented format
-        run: python tools\build_overlay.py --dat nonexistent.dat --out out --stats
-        continue-on-error: true
+          call installer\build.cmd %CD%\tests\servers.test.txt %CD%\installer\setup-test.exe test || exit /b 1
+          python tests\test_installer.py || exit /b 1
       - name: Release build is deterministic
         shell: cmd
         run: |
           certutil -hashfile zlib1.dll SHA256 > h1.txt
+          certutil -hashfile acoverlay.dll SHA256 >> h1.txt
           del zlib1.dll acoverlay.dll
-          build.cmd
+          call build.cmd || exit /b 1
           certutil -hashfile zlib1.dll SHA256 > h2.txt
-          fc h1.txt h2.txt
+          certutil -hashfile acoverlay.dll SHA256 >> h2.txt
+          fc h1.txt h2.txt || exit /b 1
