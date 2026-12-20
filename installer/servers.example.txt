@@ -1,0 +1,3 @@
+# One server per line:  host:port  [https://where.the.data.lives/path]
+# The patch only ever acts for servers listed here. Build the installer with your own list (see build.cmd).
+# play.example.org:9000 https://play.example.org/overlay

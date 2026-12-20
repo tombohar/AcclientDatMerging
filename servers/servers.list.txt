@@ -1,0 +1,3 @@
+# Participating servers. One per line:   host:port  https://where.the.data.lives/path   free text (the name)
+# Add yours by pull request; see ../SERVERS.md. The maintainers sign this file (tools/Sign-List.ps1) and publish the result.
+144.217.84.148:9020  https://aelrynth.com/overlay  Aelrynth

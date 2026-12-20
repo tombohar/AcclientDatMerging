@@ -1,0 +1,29 @@
+#include <winver.h>
+#ifndef ACOVERLAY_VERSION
+#define ACOVERLAY_VERSION 8
+#endif
+#define STR2(x) #x
+#define STR(x) STR2(x)
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION ACOVERLAY_VERSION,0,0,0
+ PRODUCTVERSION ACOVERLAY_VERSION,0,0,0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_DLL
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "AC Overlay client patch logic\0"
+      VALUE "FileVersion", STR(ACOVERLAY_VERSION) ".0.0.0\0"
+      VALUE "InternalName", "acoverlay\0"
+      VALUE "OriginalFilename", "acoverlay.dll\0"
+      VALUE "ProductName", "AC Overlay client patch\0"
+      VALUE "Comments", "Source: https://github.com/tombohar/AcclientDatMerging (MIT)\0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

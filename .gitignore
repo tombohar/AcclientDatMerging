@@ -1,0 +1,17 @@
+# build output
+*.obj
+*.lib
+*.exp
+*.pdb
+*.res
+/zlib1.dll
+/acoverlay.dll
+/installer/setup*.exe
+/installer/payload.rc
+tests/build/
+# files the patch writes next to a client while testing
+acoverlay.log
+overlay/
+# private release keys never go in the repo (the test key is deliberately public)
+*.pem
+!tests/testkey.pem

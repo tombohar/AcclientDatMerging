@@ -1,0 +1,2 @@
+# The generic installer carries no servers: the patch finds participating servers on the project's signed list by itself.
+# Put "host:port https://where.its.data.lives/path" lines here to build an installer for a server that is not on the list yet.
